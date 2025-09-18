@@ -1,7 +1,11 @@
 import itertools
-import numpy as np
 from functools import partial
+from typing import Any
+
+import numpy as np
+
 from tot.models import gpt
+
 
 def get_value(task, x, y, n_evaluate_sample, cache_value=True):
     value_prompt = task.value_prompt_wrap(x, y)
@@ -34,9 +38,11 @@ def get_votes(task, x, ys, n_evaluate_sample):
 def get_proposals(task, x, y): 
     propose_prompt = task.propose_prompt_wrap(x, y)
     proposals = gpt(propose_prompt, n=1, stop=None)[0].split('\n')
+    print(f"proposals {proposals}")
     return [y + _ + '\n' for _ in proposals]
 
 def get_samples(task, x, y, n_generate_sample, prompt_sample, stop):
+    print("get_samples")
     if prompt_sample == 'standard':
         prompt = task.standard_prompt_wrap(x, y)
     elif prompt_sample == 'cot':
@@ -44,6 +50,7 @@ def get_samples(task, x, y, n_generate_sample, prompt_sample, stop):
     else:
         raise ValueError(f'prompt_sample {prompt_sample} not recognized')
     samples = gpt(prompt, n=n_generate_sample, stop=stop)
+    print(f"samples: {samples}")
     return [y + _ for _ in samples]
 
 def solve(args, task, idx, to_print=True):
@@ -55,6 +62,7 @@ def solve(args, task, idx, to_print=True):
     infos = []
     for step in range(task.steps):
         # generation
+        new_ys = []
         if args.method_generate == 'sample':
             new_ys = [get_samples(task, x, y, args.n_generate_sample, prompt_sample=args.prompt_sample, stop=task.stops[step]) for y in ys]
         elif args.method_generate == 'propose':
@@ -62,11 +70,16 @@ def solve(args, task, idx, to_print=True):
         new_ys = list(itertools.chain(*new_ys))
         ids = list(range(len(new_ys)))
         # evaluation
+        values = []
         if args.method_evaluate == 'vote':
             values = get_votes(task, x, new_ys, args.n_evaluate_sample)
         elif args.method_evaluate == 'value':
             values = get_values(task, x, new_ys, args.n_evaluate_sample)
 
+        print("ids:", ids)
+        print("len(ids):", len(ids))
+        print("values:", values)
+        print("len(values):", len(values))
         # selection
         if args.method_select == 'sample':
             ps = np.array(values) / sum(values)
@@ -74,8 +87,8 @@ def solve(args, task, idx, to_print=True):
         elif args.method_select == 'greedy':
             select_ids = sorted(ids, key=lambda x: values[x], reverse=True)[:args.n_select_sample]
         select_new_ys = [new_ys[select_id] for select_id in select_ids]
-
         # log
+        print(f"ys: {new_ys}, va: {values}")
         if to_print: 
             sorted_new_ys, sorted_values = zip(*sorted(zip(new_ys, values), key=lambda x: x[1], reverse=True))
             print(f'-- new_ys --: {sorted_new_ys}\n-- sol values --: {sorted_values}\n-- choices --: {select_new_ys}\n')

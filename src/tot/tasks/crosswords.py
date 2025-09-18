@@ -1,9 +1,11 @@
-import re
-import os
 import json
-from tot.tasks.base import Task, DATA_PATH
-from tot.prompts.crosswords import * 
+import os
+import re
+
 from tot.models import gpt
+from tot.prompts.crosswords import *
+from tot.tasks.base import DATA_PATH, Task
+
 
 class MiniCrosswordsEnv:
     def __init__(self, file='mini0505.json'):
@@ -196,7 +198,7 @@ class MiniCrosswordsTask(Task):
             word = ''.join(letters)
             word = word + '_' * (5 - len(word))
             action = f'h{i}. {word}'
-            # print(action)
+            print(action)
             _, _, _, info = self.env.step(action)
         info['r'] = info['r_word']
         return info

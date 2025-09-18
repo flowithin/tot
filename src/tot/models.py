@@ -1,6 +1,8 @@
 import os
+import time
+
+import backoff
 import openai
-import backoff 
 
 completion_tokens = prompt_tokens = 0
 
@@ -26,6 +28,7 @@ def gpt(prompt, model="gpt-4", temperature=0.7, max_tokens=1000, n=1, stop=None)
 def chatgpt(messages, model="gpt-4", temperature=0.7, max_tokens=1000, n=1, stop=None) -> list:
     global completion_tokens, prompt_tokens
     outputs = []
+    start = time.perf_counter()
     while n > 0:
         cnt = min(n, 20)
         n -= cnt
@@ -34,6 +37,9 @@ def chatgpt(messages, model="gpt-4", temperature=0.7, max_tokens=1000, n=1, stop
         # log completion tokens
         completion_tokens += res.usage.completion_tokens
         prompt_tokens += res.usage.prompt_tokens
+    end = time.perf_counter()
+    
+    print(f"Message: {messages}, this genertation consumes {end - start}s")
     return outputs
     
 def gpt_usage(backend="gpt-4"):
