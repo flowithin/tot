@@ -11,8 +11,25 @@
             "program": "${file}",
             "console": "integratedTerminal",
             "args": "${command:pickArgs}"
-        }
-	{
+        },
+
+            {
+              "name": "Python Debugger: Attach",
+              "type": "debugpy",
+              "request": "attach",
+              "connect": {
+                "host": "localhost",
+                "port": 5678
+              },
+              "pathMappings": [
+                {
+                  "localRoot": "${workspaceFolder}", // Your local project folder (e.g., C:\Users\user1\project1)
+                  "remoteRoot": "/u/jwu26/tot" // Remote project folder on the server
+                }
+              ]
+            },
+          
+	        {
             "name": "Python Debugger: Attach_local",
             "type": "debugpy",
             "request": "attach",

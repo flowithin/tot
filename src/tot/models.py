@@ -3,8 +3,11 @@ import time
 
 import backoff
 import openai
+from vllm import LLM, SamplingParams
 
 completion_tokens = prompt_tokens = 0
+
+llm = LLM(model="/scratch/bcjw/jwu26/Qwen3-8B/")
 
 api_key = os.getenv("OPENAI_API_KEY", "")
 if api_key != "":
@@ -17,9 +20,16 @@ if api_base != "":
     print("Warning: OPENAI_API_BASE is set to {}".format(api_base))
     openai.api_base = api_base
 
-@backoff.on_exception(backoff.expo, openai.error.OpenAIError)
 def completions_with_backoff(**kwargs):
-    return openai.ChatCompletion.create(**kwargs)
+    # Extract parameters from kwargs
+    temperature = kwargs.get('temperature', 0.7)  # default temperature
+    messages = kwargs.get('messages', [])
+    
+    sampParam = SamplingParams(temperature=temperature, top_p=0.95)
+    prompt = "\n".join([f"{m['role']}: {m['content']}" for m in messages])
+    print(prompt)
+    return llm.generate(prompt, sampParam)
+
 
 def gpt(prompt, model="gpt-4", temperature=0.7, max_tokens=1000, n=1, stop=None) -> list:
     messages = [{"role": "user", "content": prompt}]
@@ -33,13 +43,13 @@ def chatgpt(messages, model="gpt-4", temperature=0.7, max_tokens=1000, n=1, stop
         cnt = min(n, 20)
         n -= cnt
         res = completions_with_backoff(model=model, messages=messages, temperature=temperature, max_tokens=max_tokens, n=cnt, stop=stop)
-        outputs.extend([choice.message.content for choice in res.choices])
+        outputs.extend([output.outputs[0].text for output in res])
         # log completion tokens
-        completion_tokens += res.usage.completion_tokens
-        prompt_tokens += res.usage.prompt_tokens
+        #completion_tokens += res.usage.completion_tokens
+        #prompt_tokens += res.usage.prompt_tokens
     end = time.perf_counter()
     
-    print(f"Message: {messages}, this genertation consumes {end - start}s")
+    #print(f"Message: {messages}, this genertation consumes {end - start}s")
     return outputs
     
 def gpt_usage(backend="gpt-4"):

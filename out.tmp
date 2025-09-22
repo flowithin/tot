@@ -1,0 +1,307 @@
+INFO 09-20 10:42:10 [__init__.py:216] Automatically detected platform cuda.
+INFO 09-20 10:42:11 [utils.py:328] non-default args: {'disable_log_stats': True, 'model': '/scratch/bcjw/jwu26/Qwen3-8B/'}
+INFO 09-20 10:42:18 [__init__.py:742] Resolved architecture: Qwen3ForCausalLM
+INFO 09-20 10:42:18 [__init__.py:1815] Using max model len 40960
+INFO 09-20 10:42:18 [scheduler.py:222] Chunked prefill is enabled with max_num_batched_tokens=8192.
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:19 [core.py:654] Waiting for init message from front-end.
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:19 [core.py:76] Initializing a V1 LLM engine (v0.10.2) with config: model='/scratch/bcjw/jwu26/Qwen3-8B/', speculative_config=None, tokenizer='/scratch/bcjw/jwu26/Qwen3-8B/', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=40960, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, disable_custom_all_reduce=False, quantization=None, enforce_eager=False, kv_cache_dtype=auto, device_config=cuda, decoding_config=DecodingConfig(backend='auto', disable_fallback=False, disable_any_whitespace=False, disable_additional_properties=False, reasoning_backend=''), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None), seed=0, served_model_name=/scratch/bcjw/jwu26/Qwen3-8B/, enable_prefix_caching=True, chunked_prefill_enabled=True, use_async_output_proc=True, pooler_config=None, compilation_config={"level":3,"debug_dump_path":"","cache_dir":"","backend":"","custom_ops":[],"splitting_ops":["vllm.unified_attention","vllm.unified_attention_with_output","vllm.mamba_mixer2","vllm.mamba_mixer","vllm.short_conv","vllm.linear_attention","vllm.plamo2_mamba_mixer","vllm.gdn_attention"],"use_inductor":true,"compile_sizes":[],"inductor_compile_config":{"enable_auto_functionalized_v2":false},"inductor_passes":{},"cudagraph_mode":1,"use_cudagraph":true,"cudagraph_num_of_warmups":1,"cudagraph_capture_sizes":[512,504,496,488,480,472,464,456,448,440,432,424,416,408,400,392,384,376,368,360,352,344,336,328,320,312,304,296,288,280,272,264,256,248,240,232,224,216,208,200,192,184,176,168,160,152,144,136,128,120,112,104,96,88,80,72,64,56,48,40,32,24,16,8,4,2,1],"cudagraph_copy_inputs":false,"full_cuda_graph":false,"pass_config":{},"max_capture_size":512,"local_cache_dir":null}
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[Gloo] Rank 0 is connected to 0 peer ranks. Expected number of connected peer ranks is : 0
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:22 [parallel_state.py:1165] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, TP rank 0, EP rank 0
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m WARNING 09-20 10:42:22 [topk_topp_sampler.py:69] FlashInfer is not available. Falling back to the PyTorch-native implementation of top-p & top-k sampling. For the best performance, please install FlashInfer.
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:22 [gpu_model_runner.py:2338] Starting to load model /scratch/bcjw/jwu26/Qwen3-8B/...
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:22 [gpu_model_runner.py:2370] Loading model from scratch...
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:22 [cuda.py:362] Using Flash Attention backend on V1 engine.
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:32 [default_loader.py:268] Loading weights took 10.04 seconds
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:33 [gpu_model_runner.py:2392] Model loading took 15.2683 GiB and 10.309920 seconds
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:40 [backends.py:539] Using cache directory: /u/jwu26/.cache/vllm/torch_compile_cache/14958126dd/rank_0_0/backbone for vLLM's torch.compile
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:40 [backends.py:550] Dynamo bytecode transform time: 7.34 s
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:45 [backends.py:161] Directly load the compiled graph(s) for dynamic shape from the cache, took 3.961 s
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:45 [monitor.py:34] torch.compile takes 7.34 s in total
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:47 [gpu_worker.py:298] Available KV cache memory: 23.17 GiB
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:48 [kv_cache_utils.py:864] GPU KV cache size: 168,688 tokens
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:48 [kv_cache_utils.py:868] Maximum concurrency for 40,960 tokens per request: 4.12x
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:53 [gpu_model_runner.py:3118] Graph capturing finished in 6 secs, took 0.61 GiB
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:53 [gpu_worker.py:391] Free memory on device (44.03/44.34 GiB) on startup. Desired GPU memory utilization is (0.9, 39.91 GiB). Actual usage is 15.27 GiB for weight, 1.45 GiB for peak activation, 0.02 GiB for non-torch memory, and 0.61 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=24062270054` to fit into requested memory, or `--kv-cache-memory=28495590400` to fully utilize gpu memory. Current kv cache memory in use is 24875965030 bytes.
+[1;36m(EngineCore_DP0 pid=1176687)[0;0m INFO 09-20 10:42:53 [core.py:218] init engine (profile, create kv cache, warmup model) took 20.55 seconds
+INFO 09-20 10:42:54 [llm.py:295] Supported_tasks: ['generate']
+INFO 09-20 10:42:54 [__init__.py:36] No IOProcessor plugins requested by the model
+Warning: OPENAI_API_KEY is not set
+Namespace(backend='gpt-4', temperature=0.7, task='game24', task_start_index=900, task_end_index=901, naive_run=False, prompt_sample=None, method_generate='propose', method_evaluate='value', method_select='greedy', n_generate_sample=1, n_evaluate_sample=3, n_select_sample=5)
+functools.partial(<function gpt at 0x7f4a01d31af0>, model='gpt-4', temperature=0.7)
+user: Input: 2 8 8 14
+Possible next steps:
+2 + 8 = 10 (left: 8 10 14)
+8 / 2 = 4 (left: 4 8 14)
+14 + 2 = 16 (left: 8 8 16)
+2 * 8 = 16 (left: 8 14 16)
+8 - 2 = 6 (left: 6 8 14)
+14 - 8 = 6 (left: 2 6 8)
+14 /  2 = 7 (left: 7 8 8)
+14 - 2 = 12 (left: 8 8 12)
+Input: 4 5 6 10
+Possible next steps:
+
+proposals ['4 + 5 = 9 (left: 4 6 9']
+user: Evaluate if given numbers can reach 24 (sure/likely/impossible)
+10 14
+10 + 14 = 24
+sure
+11 12
+11 + 12 = 23
+12 - 11 = 1
+11 * 12 = 132
+11 / 12 = 0.91
+impossible
+4 4 10
+4 + 4 + 10 = 8 + 10 = 18
+4 * 10 - 4 = 40 - 4 = 36
+(10 - 4) * 4 = 6 * 4 = 24
+sure
+4 9 11
+9 + 11 + 4 = 20 + 4 = 24
+sure
+5 7 8
+5 + 7 + 8 = 12 + 8 = 20
+(8 - 5) * 7 = 3 * 7 = 21
+I cannot obtain 24 now, but numbers are within a reasonable range
+likely
+5 6 6
+5 + 6 + 6 = 17
+(6 - 5) * 6 = 1 * 6 = 6
+I cannot obtain 24 now, but numbers are within a reasonable range
+likely
+10 10 11
+10 + 10 + 11 = 31
+(11 - 10) * 10 = 10
+10 10 10 are all too big
+impossible
+1 3 3
+1 * 3 * 3 = 9
+(1 + 3) * 3 = 12
+1 3 3 are all too small
+impossible
+4 6 9
+
+ids: [0]
+len(ids): 1
+values: [0.0]
+len(values): 1
+ys: ['4 + 5 = 9 (left: 4 6 9\n'], va: [0.0]
+-- new_ys --: ('4 + 5 = 9 (left: 4 6 9\n',)
+-- sol values --: (0.0,)
+-- choices --: ['4 + 5 = 9 (left: 4 6 9\n']
+
+user: Input: 2 8 8 14
+Possible next steps:
+2 + 8 = 10 (left: 8 10 14)
+8 / 2 = 4 (left: 4 8 14)
+14 + 2 = 16 (left: 8 8 16)
+2 * 8 = 16 (left: 8 14 16)
+8 - 2 = 6 (left: 6 8 14)
+14 - 8 = 6 (left: 2 6 8)
+14 /  2 = 7 (left: 7 8 8)
+14 - 2 = 12 (left: 8 8 12)
+Input: 4 6 9
+Possible next steps:
+
+proposals ['4 + 6 = 10 (left: 9 10']
+user: Evaluate if given numbers can reach 24 (sure/likely/impossible)
+10 14
+10 + 14 = 24
+sure
+11 12
+11 + 12 = 23
+12 - 11 = 1
+11 * 12 = 132
+11 / 12 = 0.91
+impossible
+4 4 10
+4 + 4 + 10 = 8 + 10 = 18
+4 * 10 - 4 = 40 - 4 = 36
+(10 - 4) * 4 = 6 * 4 = 24
+sure
+4 9 11
+9 + 11 + 4 = 20 + 4 = 24
+sure
+5 7 8
+5 + 7 + 8 = 12 + 8 = 20
+(8 - 5) * 7 = 3 * 7 = 21
+I cannot obtain 24 now, but numbers are within a reasonable range
+likely
+5 6 6
+5 + 6 + 6 = 17
+(6 - 5) * 6 = 1 * 6 = 6
+I cannot obtain 24 now, but numbers are within a reasonable range
+likely
+10 10 11
+10 + 10 + 11 = 31
+(11 - 10) * 10 = 10
+10 10 10 are all too big
+impossible
+1 3 3
+1 * 3 * 3 = 9
+(1 + 3) * 3 = 12
+1 3 3 are all too small
+impossible
+9 10
+
+ids: [0]
+len(ids): 1
+values: [0.0]
+len(values): 1
+ys: ['4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n'], va: [0.0]
+-- new_ys --: ('4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n',)
+-- sol values --: (0.0,)
+-- choices --: ['4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n']
+
+user: Input: 2 8 8 14
+Possible next steps:
+2 + 8 = 10 (left: 8 10 14)
+8 / 2 = 4 (left: 4 8 14)
+14 + 2 = 16 (left: 8 8 16)
+2 * 8 = 16 (left: 8 14 16)
+8 - 2 = 6 (left: 6 8 14)
+14 - 8 = 6 (left: 2 6 8)
+14 /  2 = 7 (left: 7 8 8)
+14 - 2 = 12 (left: 8 8 12)
+Input: 9 10
+Possible next steps:
+
+proposals ['9 + 10 = 19 (left: 19)', '']
+user: Evaluate if given numbers can reach 24 (sure/likely/impossible)
+10 14
+10 + 14 = 24
+sure
+11 12
+11 + 12 = 23
+12 - 11 = 1
+11 * 12 = 132
+11 / 12 = 0.91
+impossible
+4 4 10
+4 + 4 + 10 = 8 + 10 = 18
+4 * 10 - 4 = 40 - 4 = 36
+(10 - 4) * 4 = 6 * 4 = 24
+sure
+4 9 11
+9 + 11 + 4 = 20 + 4 = 24
+sure
+5 7 8
+5 + 7 + 8 = 12 + 8 = 20
+(8 - 5) * 7 = 3 * 7 = 21
+I cannot obtain 24 now, but numbers are within a reasonable range
+likely
+5 6 6
+5 + 6 + 6 = 17
+(6 - 5) * 6 = 1 * 6 = 6
+I cannot obtain 24 now, but numbers are within a reasonable range
+likely
+10 10 11
+10 + 10 + 11 = 31
+(11 - 10) * 10 = 10
+10 10 10 are all too big
+impossible
+1 3 3
+1 * 3 * 3 = 9
+(1 + 3) * 3 = 12
+1 3 3 are all too small
+impossible
+19
+
+ids: [0, 1]
+len(ids): 2
+values: [0.0, 0.0]
+len(values): 2
+ys: ['4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n9 + 10 = 19 (left: 19)\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n\n'], va: [0.0, 0.0]
+-- new_ys --: ('4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n9 + 10 = 19 (left: 19)\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n\n')
+-- sol values --: (0.0, 0.0)
+-- choices --: ['4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n9 + 10 = 19 (left: 19)\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n\n']
+
+user: Input: 2 8 8 14
+Possible next steps:
+2 + 8 = 10 (left: 8 10 14)
+8 / 2 = 4 (left: 4 8 14)
+14 + 2 = 16 (left: 8 8 16)
+2 * 8 = 16 (left: 8 14 16)
+8 - 2 = 6 (left: 6 8 14)
+14 - 8 = 6 (left: 2 6 8)
+14 /  2 = 7 (left: 7 8 8)
+14 - 2 = 12 (left: 8 8 12)
+Input: 19
+Possible next steps:
+
+proposals ['19 + 1 = 20 (left: 20)', '']
+user: Input: 2 8 8 14
+Possible next steps:
+2 + 8 = 10 (left: 8 10 14)
+8 / 2 = 4 (left: 4 8 14)
+14 + 2 = 16 (left: 8 8 16)
+2 * 8 = 16 (left: 8 14 16)
+8 - 2 = 6 (left: 6 8 14)
+14 - 8 = 6 (left: 2 6 8)
+14 /  2 = 7 (left: 7 8 8)
+14 - 2 = 12 (left: 8 8 12)
+Input: 9 10
+Possible next steps:
+
+proposals ['9 + 10 = 19 (left: 19)', '']
+user: Evaluate if given numbers can reach 24 (sure/likely/impossible)
+10 14
+10 + 14 = 24
+sure
+11 12
+11 + 12 = 23
+12 - 11 = 1
+11 * 12 = 132
+11 / 12 = 0.91
+impossible
+4 4 10
+4 + 4 + 10 = 8 + 10 = 18
+4 * 10 - 4 = 40 - 4 = 36
+(10 - 4) * 4 = 6 * 4 = 24
+sure
+4 9 11
+9 + 11 + 4 = 20 + 4 = 24
+sure
+5 7 8
+5 + 7 + 8 = 12 + 8 = 20
+(8 - 5) * 7 = 3 * 7 = 21
+I cannot obtain 24 now, but numbers are within a reasonable range
+likely
+5 6 6
+5 + 6 + 6 = 17
+(6 - 5) * 6 = 1 * 6 = 6
+I cannot obtain 24 now, but numbers are within a reasonable range
+likely
+10 10 11
+10 + 10 + 11 = 31
+(11 - 10) * 10 = 10
+10 10 10 are all too big
+impossible
+1 3 3
+1 * 3 * 3 = 9
+(1 + 3) * 3 = 12
+1 3 3 are all too small
+impossible
+20
+
+ids: [0, 1, 2, 3]
+len(ids): 4
+values: [0, 0.0, 0.0, 0.0]
+len(values): 4
+ys: ['4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n9 + 10 = 19 (left: 19)\n19 + 1 = 20 (left: 20)\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n9 + 10 = 19 (left: 19)\n\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n\n9 + 10 = 19 (left: 19)\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n\n\n'], va: [0, 0.0, 0.0, 0.0]
+-- new_ys --: ('4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n9 + 10 = 19 (left: 19)\n19 + 1 = 20 (left: 20)\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n9 + 10 = 19 (left: 19)\n\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n\n9 + 10 = 19 (left: 19)\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n\n\n')
+-- sol values --: (0, 0.0, 0.0, 0.0)
+-- choices --: ['4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n9 + 10 = 19 (left: 19)\n19 + 1 = 20 (left: 20)\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n9 + 10 = 19 (left: 19)\n\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n\n9 + 10 = 19 (left: 19)\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n\n\n']
+
+['4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n9 + 10 = 19 (left: 19)\n19 + 1 = 20 (left: 20)\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n9 + 10 = 19 (left: 19)\n\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n\n9 + 10 = 19 (left: 19)\n', '4 + 5 = 9 (left: 4 6 9\n4 + 6 = 10 (left: 9 10\n\n\n']
+900 sum(accs) 0 cnt_avg 0.0 cnt_any 0 
+
+0.0 0.0
+usage_so_far {'completion_tokens': 0, 'prompt_tokens': 0, 'cost': 0.0}
+ERROR 09-20 10:42:59 [core_client.py:564] Engine core proc EngineCore_DP0 died unexpectedly, shutting down client.
